@@ -9,7 +9,6 @@ enum class Direction {
     West
 };
 
-// Helper funkcija za pomak (dx, dy) po Direction
 inline std::pair<int, int> getDirectionOffset(Direction dir) {
     switch (dir) {
         case Direction::North:
@@ -25,7 +24,6 @@ inline std::pair<int, int> getDirectionOffset(Direction dir) {
     }
 }
 
-// Helper funkcija za pretvaranje Direction u string
 inline std::string directionToString(Direction dir) {
     switch (dir) {
         case Direction::North:
@@ -41,34 +39,28 @@ inline std::string directionToString(Direction dir) {
     }
 }
 
-// Abstract base class za različite tipove hintova
 class Hint {
 public:
     virtual ~Hint() = default;
     
-    // Generira opis na temelju distance (0 = na izvoru) i direction (gdje se izvor nalazi)
     virtual std::string getDescription(int distance, Direction direction) const = 0;
 };
 
-// Derived klasa za vodu
 class WaterHint : public Hint {
 public:
     std::string getDescription(int distance, Direction direction) const override;
 };
 
-// Derived klasa za vjetar
 class WindHint : public Hint {
 public:
     std::string getDescription(int distance, Direction direction) const override;
 };
 
-// Derived klasa za opasnost
 class DangerHint : public Hint {
 public:
     std::string getDescription(int distance, Direction direction) const override;
 };
 
-// Derived klasa za zvuk
 class SoundHint : public Hint {
 public:
     std::string getDescription(int distance, Direction direction) const override;

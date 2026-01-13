@@ -15,7 +15,7 @@ Direction charToDirection(char c) {
         case 'W':
             return Direction::West;
         default:
-            return Direction::North; // fallback, ali neće se koristiti
+            return Direction::North; 
     }
 }
 
@@ -24,19 +24,16 @@ int main() {
     Player player(maze.getStartX(), maze.getStartY());
 
     while (true) {
-        // Ispiši render labirinta
         for (const auto& line : maze.renderHidden(player.getX(), player.getY())) {
             std::cout << line << "\n";
         }
         std::cout << "\n";
 
-        // Dohvati i ispiši perception hintove
         auto perceptions = player.getPerception(maze);
         for (const auto& s : perceptions) {
             std::cout << s << "\n";
         }
 
-        // Ako je igrač stao na danger source -> kraj igre (poraz)
         for (const auto& s : perceptions) {
             if (s == "You are standing at the danger source. The source is here!") {
                 std::cout << "Igra gotova, izgubili ste\n";
@@ -44,13 +41,11 @@ int main() {
             }
         }
 
-        // Ako je igrač stao na izlaz -> kraj igre (pobjeda)
         if (maze.isExit(player.getX(), player.getY())) {
             std::cout << "Igra gotova, nasli ste izlaz iz labirinta\n";
             return 0;
         }
 
-        // Pitaj za input
         std::cout << "Move (N/S/E/W) or Q to quit: ";
         std::string input;
         std::getline(std::cin, input);
