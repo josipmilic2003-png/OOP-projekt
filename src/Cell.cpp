@@ -22,3 +22,6 @@ bool Cell::isExit() const {
     return type == CellType::Exit;
 }
 
+bool Cell::isDanger() const {
+    return type == CellType::Danger;
+}

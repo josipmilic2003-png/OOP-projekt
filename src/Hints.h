@@ -46,22 +46,12 @@ public:
     virtual std::string getDescription(int distance, Direction direction) const = 0;
 };
 
-class WaterHint : public Hint {
-public:
-    std::string getDescription(int distance, Direction direction) const override;
-};
-
-class WindHint : public Hint {
+class ExitHint : public Hint {
 public:
     std::string getDescription(int distance, Direction direction) const override;
 };
 
 class DangerHint : public Hint {
-public:
-    std::string getDescription(int distance, Direction direction) const override;
-};
-
-class SoundHint : public Hint {
 public:
     std::string getDescription(int distance, Direction direction) const override;
 };

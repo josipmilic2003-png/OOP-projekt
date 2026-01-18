@@ -3,7 +3,8 @@
 enum class CellType {
     Normal,
     Wall,
-    Exit
+    Exit,
+    Danger
 };
 
 class Cell {
@@ -19,5 +20,6 @@ public:
     
     bool isWall() const;
     bool isExit() const;
+    bool isDanger() const;
 };
 
